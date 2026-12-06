@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Baby ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="backgroundMusic" autoplay loop preload="auto">
+        <source src="music/moochave-peschu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="ambient-glow"></div>
+    <div class="floating-decor" id="floatingDecor"></div>
+
+    <main class="book">
+
+        <!-- WELCOME -->
+        <section class="chapter active" id="welcome">
+            <div class="welcome-content">
+                <p class="eyebrow">A LITTLE UNIVERSE, MADE JUST FOR YOU</p>
+                <div class="rose-decoration">✿ ❧ ✿</div>
+                <p class="neon-kicker">TO MY ONE AND ONLY</p>
+                <h1>For My Baby</h1>
+                <p class="welcome-subtitle">
+                    A little book of us, a thousand feelings,
+                    and all the love I sometimes cannot put into words.
+                </p>
+                <p class="gold-script">Happy Birthday, my love ♡</p>
+
+                <div class="birthday-countdown" id="birthdayCountdown" aria-live="polite">
+                    <p class="countdown-heading">COUNTING DOWN TO YOUR SPECIAL DAY</p>
+                    <div class="countdown-timer">
+                        <div class="countdown-unit"><span id="countdownDays">00</span><small>DAYS</small></div>
+                        <div class="countdown-unit"><span id="countdownHours">00</span><small>HOURS</small></div>
+                        <div class="countdown-unit"><span id="countdownMinutes">00</span><small>MINUTES</small></div>
+                        <div class="countdown-unit"><span id="countdownSeconds">00</span><small>SECONDS</small></div>
+                    </div>
+                    <p class="countdown-message" id="countdownMessage">Until 16 January 2027 ♡</p>
+                </div>
+
+                <button class="main-button" data-go="giftbox" type="button">
+                    Open your little surprise
+                </button>
+                <p class="small-note">Every page has a little piece of my heart.</p>
+            </div>
+            <span class="corner-flower top-left">✿</span>
+            <span class="corner-flower bottom-right">❀</span>
+        </section>
+
+        <!-- THE GIFT BOX -->
+        <section class="chapter surprise-chapter" id="giftbox">
+            <div class="surprise-content">
+                <p class="eyebrow">I HAVE SOMETHING FOR YOU</p>
+                <h2>A little gift, just for you</h2>
+                <p class="surprise-copy">Before you see what's inside, close your eyes and make a little wish. ♡</p>
+
+                <div class="gift-box-wrap">
+                    <div class="gift-box" id="giftBox" aria-label="A burgundy gift box with a gold ribbon">
+                        <div class="gift-lid">
+                            <span class="gift-bow">♡</span>
+                        </div>
+                        <div class="gift-base">
+                            <span class="gift-ribbon"></span>
+                        </div>
+                        <span class="gift-glow"></span>
+                    </div>
+                </div>
+
+                <button class="main-button" id="openGiftBox" type="button">Open your gift ♡</button>
+                <p class="small-note">A little surprise is waiting inside.</p>
+            </div>
+        </section>
+
+        <!-- BIRTHDAY GREETING -->
+        <section class="chapter surprise-chapter" id="birthday-greeting">
+            <div class="surprise-content birthday-greeting-content">
+                <p class="eyebrow">TODAY IS ALL ABOUT YOU</p>
+                <div class="greeting-hearts" aria-hidden="true">♡ ♥ ♡</div>
+                <p class="neon-kicker">TO THE BOY WHO HAS MY HEART</p>
+                <h2 class="big-birthday-title">Happy Birthday,<br>My Love</h2>
+                <p class="gold-script">I love you more than words can say. ♡</p>
+                <p class="surprise-copy">May your day be as lovely and special as you are to me.</p>
+                <button class="main-button" data-go="letter" type="button">A letter for you</button>
+            </div>
+        </section>
+
+        <!-- LOVE LETTER -->
+        <section class="chapter" id="letter">
+            <div class="letter-paper">
+                <div class="letter-top-flower">❀</div>
+                <p class="eyebrow">IF I COULD GIVE YOU ONE THING...</p>
+                <h2>It would be the ability to see yourself through my eyes.</h2>
+
+                <div class="letter-text">
+                    <p>My dearest baby,</p>
+                    <p>
+                        If I could give you one thing, it would be the ability
+                        to see yourself through my eyes. Maybe then you'd
+                        understand how special you are to me.
+                    </p>
+                    <p>
+                        Thank you for being my happiness, my comfort, and my
+                        favourite person. I love our silly jokes, random
+                        conversations, little moments, and even the days
+                        that aren't perfect. I wouldn't trade our story
+                        for anything.
+                    </p>
+                    <p>
+                        I believe in you, your dreams, and everything you're
+                        working so hard for. On the days when life feels heavy,
+                        I hope you remember how much you are loved and how
+                        proudly I will always cheer you on.
+                    </p>
+                    <p>
+                        I don't need a perfect love story. I just want a
+                        lifetime of little moments with you — laughing,
+                        growing, making memories, and choosing each other
+                        every day.
+                    </p>
+                    <p>
+                        Happy birthday, Baby. I hope this year brings you
+                        all the happiness your heart deserves. If I could
+                        choose again, I would still choose you.
+                    </p>
+                    <p class="letter-signature">
+                        All my love, today and always,<br>
+                        Your girl ♡
+                    </p>
+                </div>
+
+                <button class="main-button letter-replay" id="replayLetter" type="button">Read it again ♡</button>
+                <div class="letter-bottom-flower">❧ ❀ ❧</div>
+            </div>
+        </section>
+
+        <!-- CHILDHOOD -->
+        <section class="chapter" id="childhood">
+            <div class="section-heading">
+                <p class="eyebrow">BEFORE I KNEW YOU</p>
+                <h2>Little You</h2>
+                <p>Once upon a time, there was this little boy...</p>
+            </div>
+
+            <div class="photo-grid childhood-grid">
+                <div class="scrap-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/childhood/baby1.jpg" alt="Childhood photo one">
+                            <span class="photo-caption">Little sunshine ♡</span>
+                            <span class="photo-number">01 / A MEMORY</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Look at this little cutie. I wish I could give this tiny you a hug.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-left" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/childhood/baby2.jpg" alt="Childhood photo two">
+                            <span class="photo-caption">Those little days</span>
+                            <span class="photo-number">02 / A MEMORY</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Little did you know, someone would grow up to love you so much.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-right" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/childhood/baby3.jpg" alt="Childhood photo three">
+                            <span class="photo-caption">My favourite boy</span>
+                            <span class="photo-number">03 / A MEMORY</span>
+                        </div>
+                        <div class="note-side">
+                            <p>From this little boy to the person I get to call mine. So precious.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="flip-hint">Turn each little memory over to find a note ♡</p>
+        </section>
+
+        <!-- OUR MEMORIES -->
+        <section class="chapter" id="together">
+            <div class="section-heading">
+                <p class="eyebrow">MY FAVOURITE CHAPTER</p>
+                <h2>Little Moments, Big Memories</h2>
+                <p>Some of my favourite moments are the ones with you.</p>
+            </div>
+
+            <div class="photo-grid together-grid">
+                <div class="scrap-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us1.jpg" alt="Our little adventure">
+                            <span class="photo-caption">Little adventures</span>
+                            <span class="photo-number">01 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Anywhere feels special when I'm with you. Here's to many more little adventures.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-right" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us2.jpg" alt="A memory together">
+                            <span class="photo-caption">Just us</span>
+                            <span class="photo-number">02 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>One more memory that I will always keep close to my heart.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-left" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us3.jpg" alt="Where it began">
+                            <span class="photo-caption">Where it began ♡</span>
+                            <span class="photo-number">03 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>One little beginning that became such a beautiful part of my life.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-right" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us4.jpg" alt="A favourite memory">
+                            <span class="photo-caption">My happy place</span>
+                            <span class="photo-number">04 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>It's not always about where we go. It's about being together.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-left" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us5.jpg" alt="Another couple memory">
+                            <span class="photo-caption">Our kind of happiness</span>
+                            <span class="photo-number">05 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>These are the moments I wish I could pause for a little longer.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/together/us6.jpg" alt="A special memory">
+                            <span class="photo-caption">To more memories</span>
+                            <span class="photo-number">06 / US</span>
+                        </div>
+                        <div class="note-side">
+                            <p>More laughter, more adventures and more memories with you. Always.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="flip-hint">A little note is waiting behind every photo ♡</p>
+        </section>
+
+        <!-- HIM -->
+        <section class="chapter" id="him">
+            <div class="section-heading">
+                <p class="eyebrow">A PAGE DEDICATED TO YOU</p>
+                <h2>Just You</h2>
+                <p>Because you deserve to be admired a little extra today.</p>
+            </div>
+
+            <div class="photo-grid him-grid">
+                <div class="scrap-card tilted-left" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/him/him1.jpg" alt="His portrait one">
+                            <span class="photo-caption">That smile ♡</span>
+                            <span class="photo-number">01 / YOU</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Your smile is one of my favourite things. Never stop smiling, okay?</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card featured-card" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/him/him2.jpg" alt="His portrait two">
+                            <span class="photo-caption">My handsome boy</span>
+                            <span class="photo-number">02 / YOU</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Just a reminder that I think you're pretty amazing, inside and out.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scrap-card tilted-right" tabindex="0">
+                    <div class="card-inner">
+                        <div class="photo-side">
+                            <span class="tape"></span>
+                            <img src="images/him/him3.jpg" alt="His portrait three">
+                            <span class="photo-caption">Always you</span>
+                            <span class="photo-number">03 / YOU</span>
+                        </div>
+                        <div class="note-side">
+                            <p>Out of all the people in this world, I'm so happy our paths crossed.</p>
+                            <span>♡</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="flip-hint">Yes, you are my favourite view. ♡</p>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="chapter video-chapter" id="our-video">
+            <div class="video-content">
+                <p class="eyebrow">A LITTLE MEMORY OF US</p>
+                <h2>Our Little Movie</h2>
+                <p class="video-intro">
+                    If I could keep a few moments forever,
+                    these would be some of them. ♡
+                </p>
+
+                <div class="video-frame">
+                    <video id="ourVideo" controls preload="metadata">
+                        <source src="video/our-story.mp4" type="video/mp4">
+                        Your browser does not support this video.
+                    </video>
+                </div>
+
+                <p class="video-caption">
+                    Press play. This little piece of my heart is for you.
+                </p>
+            </div>
+        </section>
+
+        <!-- VIRTUAL BIRTHDAY CELEBRATION -->
+        <section class="chapter celebration-chapter" id="celebration">
+            <div class="celebration-content">
+                <p class="eyebrow">LET'S CELEBRATE YOU, MY LOVE</p>
+                <h2>Make a birthday wish</h2>
+                <p class="celebration-intro">Even from far away, I'm celebrating every little thing that makes you you. ♡</p>
+
+                <div class="birthday-cake-scene">
+                    <div class="cake-sparkles" aria-hidden="true">✦　♡　✦　♡　✦</div>
+                    <div class="cake-candle">
+                        <span class="candle-flame" id="candleFlame"></span>
+                        <span class="candle-wick"></span>
+                    </div>
+                    <div class="cake cake-top"></div>
+                    <div class="cake cake-middle"></div>
+                    <div class="cake cake-bottom"></div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <p class="candle-countdown" id="candleCountdown" aria-live="polite">Your candle is waiting, birthday boy ♡</p>
+                <button class="main-button" id="blowCandleButton" type="button">Make a wish & blow the candle</button>
+                <p class="celebration-message" id="celebrationMessage">Close your eyes, make a wish, and let me celebrate you.</p>
+
+                <div class="celebration-fx" aria-hidden="true">
+                    <span class="celebrate-float flower flower-one">🌹</span>
+                    <span class="celebrate-float flower flower-two">🌷</span>
+                    <span class="celebrate-float flower flower-three">💐</span>
+                    <span class="celebrate-float kiss kiss-one">💋</span>
+                    <span class="celebrate-float kiss kiss-two">💋</span>
+                    <span class="celebrate-float heart heart-one">♡</span>
+                    <span class="celebrate-float heart heart-two">♥</span>
+                    <span class="celebrate-float heart heart-three">❤</span>
+                    <span class="celebrate-float sparkle sparkle-one">✦</span>
+                    <span class="celebrate-float sparkle sparkle-two">✧</span>
+                </div>
+
+                <button class="main-button celebration-continue" id="celebrationContinue" data-go="birthday-letter" type="button" hidden>Continue, my love ♡</button>
+                <p class="small-note celebration-forever-note">This little celebration is yours for as long as you want to stay. ♡</p>
+            </div>
+        </section>
+
+        <!-- SECOND BIRTHDAY LETTER -->
+        <section class="chapter" id="birthday-letter">
+            <div class="letter-paper second-letter-paper">
+                <p class="eyebrow">ONE LAST BIRTHDAY WISH, MY LOVE</p>
+                <h2>For the year ahead, and every year after.</h2>
+                <div class="letter-text second-letter-text">
+                    <p>Happy birthday, my baby,</p>
+                    <p>
+                        I hope this year is gentle with your heart and generous
+                        with your dreams. I hope you get the happiness you
+                        deserve, the success you work so hard for, and a thousand
+                        reasons to smile.
+                    </p>
+                    <p>
+                        And if you ever have a day when you doubt yourself,
+                        come back to this little page. Remember that you are
+                        loved, you are appreciated, and you matter more than
+                        you probably realise.
+                    </p>
+                    <p>
+                        I may not be beside you for every second of today,
+                        but my heart is right there with you. I will keep
+                        cheering for you, believing in you, and choosing you
+                        in all the little ways that matter.
+                    </p>
+                    <p>
+                        Keep growing, keep dreaming, and never forget how
+                        special you are to me. I hope I get to celebrate
+                        countless birthdays with you.
+                    </p>
+                    <p class="letter-signature">
+                        In every version of my story, I choose you.<br>
+                        Your girl, always ♡
+                    </p>
+                </div>
+                <button class="main-button letter-replay" id="replayBirthdayLetter" type="button">Read it again ♡</button>
+            </div>
+        </section>
+
+        <!-- THE LAST LITTLE SURPRISE -->
+        <section class="chapter surprise-chapter final-surprise" id="last-surprise">
+            <div class="surprise-content">
+                <p class="eyebrow">AND BEFORE YOU GO...</p>
+                <div class="last-heart" aria-hidden="true">♡</div>
+                <p class="neon-kicker">A LITTLE PROMISE</p>
+                <h2>My favourite place<br>will always be with you.</h2>
+                <p class="ending-message">
+                    No matter how many pages this little world has,
+                    my favourite part will always be the real life
+                    moments we get to make together.
+                </p>
+                <p class="gold-script">I love you, Baby. Today, tomorrow, always. ♡</p>
+                <button class="main-button" id="finalKissButton" type="button">One last kiss? 💋</button>
+                <p class="final-kiss-message" id="finalKissMessage" aria-live="polite"></p>
+                <p class="birthday-date">16 JANUARY 2027</p>
+                <p class="small-note">Made with all my love, just for you.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NAVIGATION -->
+    <nav class="chapter-navigation" aria-label="Website chapters">
+        <button class="nav-arrow" id="prevButton" type="button" aria-label="Previous chapter">‹</button>
+
+        <div class="chapter-dots">
+            <button class="dot active-dot" data-chapter="0" aria-label="Welcome"></button>
+            <button class="dot" data-chapter="1" aria-label="Gift box"></button>
+            <button class="dot" data-chapter="2" aria-label="Birthday greeting"></button>
+            <button class="dot" data-chapter="3" aria-label="First letter"></button>
+            <button class="dot" data-chapter="4" aria-label="Little You"></button>
+            <button class="dot" data-chapter="5" aria-label="Our memories"></button>
+            <button class="dot" data-chapter="6" aria-label="Just You"></button>
+            <button class="dot" data-chapter="7" aria-label="Our video"></button>
+            <button class="dot" data-chapter="8" aria-label="Virtual celebration"></button>
+            <button class="dot" data-chapter="9" aria-label="Birthday wish letter"></button>
+            <button class="dot" data-chapter="10" aria-label="Last surprise"></button>
+        </div>
+
+        <button class="nav-arrow" id="nextButton" type="button" aria-label="Next chapter">›</button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
