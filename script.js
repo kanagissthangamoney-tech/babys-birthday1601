@@ -1,4 +1,4 @@
-//// ========================================
+// ========================================
 // FIRST-SCREEN TREASURE CHEST INTRO
 // ========================================
 
@@ -41,7 +41,7 @@ function launchChestFireworks() {
         return;
     }
 
-    // Reduced pixel ratio to lower the rendering workload.
+    // Limit pixel ratio to reduce rendering workload.
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     const particles = [];
     const colours = [
@@ -58,8 +58,6 @@ function launchChestFireworks() {
 
     function createBurst(x, y) {
         const colour = colours[Math.floor(Math.random() * colours.length)];
-
-        // Reduced from 90 particles per burst to 38.
         const count = 38;
 
         for (let i = 0; i < count; i++) {
@@ -136,8 +134,6 @@ function launchChestFireworks() {
             context.lineTo(particle.x, particle.y);
             context.strokeStyle = particle.colour;
             context.lineWidth = particle.size;
-
-            // Reduced glow for smoother rendering.
             context.shadowBlur = 3;
             context.shadowColor = particle.colour;
             context.stroke();
@@ -291,7 +287,6 @@ document.addEventListener("keydown", (event) => {
         showChapter(currentChapter - 1);
     }
 });
-
 // ========================================
 // GIFT BOX OPENING
 // ========================================
@@ -425,7 +420,6 @@ if (replayBirthdayLetter) {
     });
 }
 
-
 // ========================================
 // BACKGROUND MUSIC & VIDEO
 // Music starts after the chest is clicked.
@@ -446,16 +440,23 @@ if (backgroundMusic) {
             // Browser may require the visitor to interact first.
         });
     }
+}
 
-    function pauseMusic() {
+if (ourVideo && backgroundMusic) {
+    // Pause background music when the video starts.
+    ourVideo.addEventListener("play", () => {
         backgroundMusic.pause();
-    }
+    });
 
-    if (ourVideo) {
-        ourVideo.addEventListener("play", pauseMusic);
-        ourVideo.addEventListener("pause", startMusic);
-        ourVideo.addEventListener("ended", startMusic);
-    }
+    // Resume background music if the video is paused.
+    ourVideo.addEventListener("pause", () => {
+        backgroundMusic.play().catch(() => {});
+    });
+
+    // Resume background music when the video finishes.
+    ourVideo.addEventListener("ended", () => {
+        backgroundMusic.play().catch(() => {});
+    });
 }
 // ========================================
 // FLOATING HEARTS ONLY ON THE MAIN WEBSITE
@@ -495,7 +496,6 @@ if (floatingDecor) {
     }
 }
 
-
 // ========================================
 // WELCOME COUNTDOWN — 16 JANUARY 2027
 // ========================================
@@ -507,7 +507,6 @@ const countdownSeconds = document.getElementById("countdownSeconds");
 const countdownMessage = document.getElementById("countdownMessage");
 const birthdayCountdown = document.getElementById("birthdayCountdown");
 
-// Midnight at the start of 16 January 2027, in the visitor's local time.
 const birthdayDate = new Date(2027, 0, 16, 0, 0, 0);
 
 function updateCountdown() {
@@ -561,7 +560,6 @@ function updateCountdown() {
 updateCountdown();
 window.setInterval(updateCountdown, 1000);
 
-
 // ========================================
 // VIRTUAL CELEBRATION — COUNTDOWN & CANDLE
 // ========================================
@@ -574,16 +572,15 @@ const celebrationContinue = document.getElementById("celebrationContinue");
 
 let candleBlown = false;
 
-if (blowCandleButton) {
+if (
+    blowCandleButton &&
+    candleCountdown &&
+    candleFlame &&
+    celebrationMessage &&
+    celebrationContinue
+) {
     blowCandleButton.addEventListener("click", () => {
         if (candleBlown) return;
-
-        if (
-            !candleCountdown ||
-            !candleFlame ||
-            !celebrationMessage ||
-            !celebrationContinue
-        ) return;
 
         candleBlown = true;
         blowCandleButton.disabled = true;
@@ -616,7 +613,6 @@ if (blowCandleButton) {
     });
 }
 
-
 // ========================================
 // ONE LAST KISS
 // ========================================
@@ -638,7 +634,6 @@ if (finalKissButton && finalKissMessage) {
         finalKissButton.textContent = "One more? 💋";
     });
 }
-
 
 // ========================================
 // SET THE INITIAL CHAPTER
