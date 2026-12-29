@@ -258,6 +258,7 @@ p {
 
 .letter-paper::before,
 .letter-paper::after {
+
     content: "♡";
     position: absolute;
     color: rgba(229, 197, 142, .55);
@@ -519,40 +520,6 @@ p {
     box-shadow: 0 15px 45px rgba(0, 0, 0, .45);
 }
 
-.video-frame video {
-    display: block;
-    width: 100%;
-    max-height: 430px;
-    border-radius: 2px;
-    background: #10090c;
-}
-
-.video-caption {
-    margin-top: 15px;
-    color: var(--bright-gold);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 20px;
-    font-style: italic;
-}
-.video-content h2 {
-    margin: 8px 0;
-}
-
-.video-intro {
-    margin: 10px auto 22px;
-    color: var(--soft-ivory);
-    font-size: 14px;
-}
-
-.video-frame {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    padding: 9px;
-    border: 1px solid var(--gold);
-    background: linear-gradient(135deg, #d8b77f, #58283a, #e5c58e);
-    box-shadow: 0 15px 45px rgba(0, 0, 0, .45);
-}
 .video-frame video {
     display: block;
     width: 100%;
@@ -1192,23 +1159,13 @@ p {
 }
 
 @keyframes giftHover {
-    0%, 100% {
-        transform: translateY(0) rotate(-1deg);
-    }
-
-    50% {
-        transform: translateY(-10px) rotate(1deg);
-    }
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
 }
 
 @keyframes giftGlow {
-    from {
-        box-shadow: 0 0 22px 12px rgba(255, 224, 164, .35);
-    }
-
-    to {
-        box-shadow: 0 0 48px 28px rgba(255, 224, 164, .8);
-    }
+    from { box-shadow: 0 0 22px 12px rgba(255, 224, 164, .35); }
+    to { box-shadow: 0 0 48px 28px rgba(255, 224, 164, .8); }
 }
 
 .greeting-hearts {
@@ -1220,15 +1177,8 @@ p {
 }
 
 @keyframes greetingPulse {
-    0%, 100% {
-        transform: scale(1);
-        opacity: .8;
-    }
-
-    50% {
-        transform: scale(1.12);
-        opacity: 1;
-    }
+    0%, 100% { transform: scale(1); opacity: .8; }
+    50% { transform: scale(1.12); opacity: 1; }
 }
 
 .big-birthday-title {
@@ -1285,15 +1235,8 @@ p {
 }
 
 @keyframes cakeEntrance {
-    from {
-        opacity: 0;
-        transform: translateY(25px) scale(.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(25px) scale(.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .cake {
@@ -1301,9 +1244,7 @@ p {
     left: 50%;
     border: 2px solid rgba(255, 226, 190, .85);
     transform: translateX(-50%);
-    box-shadow:
-        inset 0 -10px 0 rgba(80, 17, 39, .12),
-        0 9px 18px rgba(0, 0, 0, .22);
+    box-shadow: inset 0 -10px 0 rgba(80, 17, 39, .12), 0 9px 18px rgba(0, 0, 0, .22);
 }
 
 .cake-top {
@@ -1388,11 +1329,7 @@ p {
     height: 54px;
     border: 1px solid #f3d8a7;
     border-radius: 4px 4px 2px 2px;
-    background: repeating-linear-gradient(
-        135deg,
-        #f5dfb6 0 7px,
-        #a94462 7px 13px
-    );
+    background: repeating-linear-gradient(135deg, #f5dfb6 0 7px, #a94462 7px 13px);
     transform: translateX(-50%);
 }
 
@@ -1413,12 +1350,7 @@ p {
     width: 15px;
     height: 23px;
     border-radius: 50% 50% 45% 45%;
-    background: radial-gradient(
-        ellipse at 50% 70%,
-        #fff5bf 0 20%,
-        #ffc65c 45%,
-        #ff6e42 78%
-    );
+    background: radial-gradient(ellipse at 50% 70%, #fff5bf 0 20%, #ffc65c 45%, #ff6e42 78%);
     box-shadow: 0 0 13px 5px rgba(255, 175, 75, .55);
     transform: translateX(-50%);
     transform-origin: 50% 100%;
@@ -1432,15 +1364,8 @@ p {
 }
 
 @keyframes flameDance {
-    from {
-        rotate: -5deg;
-        scale: .95 1.05;
-    }
-
-    to {
-        rotate: 6deg;
-        scale: 1.05 .95;
-    }
+    from { rotate: -5deg; scale: .95 1.05; }
+    to { rotate: 6deg; scale: 1.05 .95; }
 }
 
 .cake-sparkles {
@@ -1455,15 +1380,8 @@ p {
 }
 
 @keyframes sparkleGlow {
-    0%, 100% {
-        opacity: .45;
-        transform: translateY(0);
-    }
-
-    50% {
-        opacity: 1;
-        transform: translateY(-7px);
-    }
+    0%, 100% { opacity: .45; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-7px); }
 }
 
 .candle-countdown {
@@ -1498,95 +1416,25 @@ p {
     animation: celebrationFloat 6s ease-in-out infinite;
 }
 
-.flower {
-    font-size: clamp(25px, 4vw, 42px);
-}
+.flower { font-size: clamp(25px, 4vw, 42px); }
+.kiss { font-size: clamp(25px, 3.5vw, 38px); }
+.heart { color: #ff7899; font-size: 34px; text-shadow: 0 0 16px rgba(255, 102, 141, .5); }
+.sparkle { color: var(--bright-gold); font-size: 30px; }
 
-.kiss {
-    font-size: clamp(25px, 3.5vw, 38px);
-}
-
-.heart {
-    color: #ff7899;
-    font-size: 34px;
-    text-shadow: 0 0 16px rgba(255, 102, 141, .5);
-}
-
-.sparkle {
-    color: var(--bright-gold);
-    font-size: 30px;
-}
-
-.flower-one {
-    top: 13%;
-    left: 4%;
-    animation-delay: -1s;
-}
-
-.flower-two {
-    top: 58%;
-    right: 4%;
-    animation-delay: -3s;
-}
-
-.flower-three {
-    bottom: 4%;
-    left: 12%;
-    animation-delay: -4s;
-}
-
-.kiss-one {
-    top: 20%;
-    right: 12%;
-    animation-delay: -2s;
-}
-
-.kiss-two {
-    bottom: 12%;
-    right: 17%;
-    animation-delay: -4.5s;
-}
-
-.heart-one {
-    top: 8%;
-    left: 28%;
-    animation-delay: -2s;
-}
-
-.heart-two {
-    bottom: 15%;
-    left: 34%;
-    animation-delay: -3.5s;
-}
-
-.heart-three {
-    top: 45%;
-    right: 23%;
-    animation-delay: -1.5s;
-}
-
-.sparkle-one {
-    top: 36%;
-    left: 12%;
-    animation-delay: -2.5s;
-}
-
-.sparkle-two {
-    bottom: 24%;
-    right: 8%;
-    animation-delay: -3s;
-}
+.flower-one { top: 13%; left: 4%; animation-delay: -1s; }
+.flower-two { top: 58%; right: 4%; animation-delay: -3s; }
+.flower-three { bottom: 4%; left: 12%; animation-delay: -4s; }
+.kiss-one { top: 20%; right: 12%; animation-delay: -2s; }
+.kiss-two { bottom: 12%; right: 17%; animation-delay: -4.5s; }
+.heart-one { top: 8%; left: 28%; animation-delay: -2s; }
+.heart-two { bottom: 15%; left: 34%; animation-delay: -3.5s; }
+.heart-three { top: 45%; right: 23%; animation-delay: -1.5s; }
+.sparkle-one { top: 36%; left: 12%; animation-delay: -2.5s; }
+.sparkle-two { bottom: 24%; right: 8%; animation-delay: -3s; }
 
 @keyframes celebrationFloat {
-    0%, 100% {
-        transform: translateY(8px) rotate(-8deg) scale(.92);
-        opacity: .55;
-    }
-
-    50% {
-        transform: translateY(-24px) rotate(9deg) scale(1.12);
-        opacity: 1;
-    }
+    0%, 100% { transform: translateY(8px) rotate(-8deg) scale(.92); opacity: .55; }
+    50% { transform: translateY(-24px) rotate(9deg) scale(1.12); opacity: 1; }
 }
 
 .celebration-continue {
@@ -1598,19 +1446,12 @@ p {
 }
 
 .continue-reveal {
-    animation:
-        pageAppear .7s ease both,
-        continueGlow 2s ease-in-out infinite;
+    animation: pageAppear .7s ease both, continueGlow 2s ease-in-out infinite;
 }
 
 @keyframes continueGlow {
-    0%, 100% {
-        box-shadow: 0 0 0 rgba(229, 197, 142, 0);
-    }
-
-    50% {
-        box-shadow: 0 0 24px rgba(229, 197, 142, .35);
-    }
+    0%, 100% { box-shadow: 0 0 0 rgba(229, 197, 142, 0); }
+    50% { box-shadow: 0 0 24px rgba(229, 197, 142, .35); }
 }
 
 .celebration-forever-note {
@@ -1643,25 +1484,11 @@ p {
 }
 
 @keyframes lastHeartBeat {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    12% {
-        transform: scale(1.12);
-    }
-
-    24% {
-        transform: scale(1);
-    }
-
-    36% {
-        transform: scale(1.16);
-    }
-
-    52% {
-        transform: scale(1);
-    }
+    0%, 100% { transform: scale(1); }
+    12% { transform: scale(1.12); }
+    24% { transform: scale(1); }
+    36% { transform: scale(1.16); }
+    52% { transform: scale(1); }
 }
 
 .final-kiss-message {
@@ -1677,15 +1504,8 @@ p {
 }
 
 @keyframes kissPop {
-    from {
-        opacity: 0;
-        transform: scale(.75) translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+    from { opacity: 0; transform: scale(.75) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 .main-button:disabled {
@@ -1696,97 +1516,31 @@ p {
 
 /* Keep the added pages comfortable on tablets and smaller screens. */
 @media (max-width: 850px) {
-    .birthday-cake-scene {
-        transform: scale(.9);
-        transform-origin: center top;
-        margin-bottom: -18px;
-    }
-
-    .celebration-content {
-        padding-bottom: 8px;
-    }
-
-    .chapter-dots {
-        gap: 7px;
-    }
+    .birthday-cake-scene { transform: scale(.9); transform-origin: center top; margin-bottom: -18px; }
+    .celebration-content { padding-bottom: 8px; }
+    .chapter-dots { gap: 7px; }
 }
 
 @media (max-width: 520px) {
-    .gift-box-wrap {
-        min-height: 205px;
-    }
-
-    .gift-box {
-        transform: scale(.86);
-    }
-
-    .big-birthday-title {
-        font-size: 58px;
-    }
-
-    .birthday-cake-scene {
-        transform: scale(.78);
-        margin-bottom: -45px;
-    }
-
-    .celebration-content h2 {
-        font-size: 38px;
-    }
-
-    .celebration-content .eyebrow {
-        letter-spacing: 2px;
-    }
-
-    .celebration-intro {
-        font-size: 17px;
-    }
-
-    .candle-countdown {
-        font-size: 21px;
-    }
-
-    .celebration-message {
-        font-size: 17px;
-    }
-
-    .chapter-navigation {
-        gap: 5px;
-        padding: 7px 7px;
-    }
-
-    .chapter-dots {
-        gap: 5px;
-    }
-
-    .dot {
-        width: 5px;
-        height: 5px;
-    }
-
-    .dot.active-dot {
-        width: 12px;
-    }
-
-    .nav-arrow {
-        min-width: 54px;
-        padding: 7px 5px;
-        font-size: 8px;
-    }
-
-    .second-letter-paper {
-        padding: 18px 20px;
-    }
-
-    .second-letter-text {
-        font-size: 14px;
-        line-height: 1.35;
-    }
-
-    .second-letter-text p {
-        margin-bottom: 6px;
-        line-height: 1.35;
-    }
+    .gift-box-wrap { min-height: 205px; }
+    .gift-box { transform: scale(.86); }
+    .big-birthday-title { font-size: 58px; }
+    .birthday-cake-scene { transform: scale(.78); margin-bottom: -45px; }
+    .celebration-content h2 { font-size: 38px; }
+    .celebration-content .eyebrow { letter-spacing: 2px; }
+    .celebration-intro { font-size: 17px; }
+    .candle-countdown { font-size: 21px; }
+    .celebration-message { font-size: 17px; }
+    .chapter-navigation { gap: 5px; padding: 7px 7px; }
+    .chapter-dots { gap: 5px; }
+    .dot { width: 5px; height: 5px; }
+    .dot.active-dot { width: 12px; }
+    .nav-arrow { min-width: 54px; padding: 7px 5px; font-size: 8px; }
+    .second-letter-paper { padding: 18px 20px; }
+    .second-letter-text { font-size: 14px; line-height: 1.35; }
+    .second-letter-text p { margin-bottom: 6px; line-height: 1.35; }
 }
+
 @media (prefers-reduced-motion: reduce) {
     .gift-box, .greeting-hearts, .celebrate-float, .last-heart,
     .candle-flame, .cake-sparkles {
@@ -1797,7 +1551,6 @@ p {
 /* =====================================================
    FIRST-SCREEN BURGUNDY TREASURE CHEST INTRO
    ===================================================== */
-
 .opening-screen {
     position: fixed;
     inset: 0;
@@ -1815,7 +1568,6 @@ p {
         linear-gradient(145deg, #0d060a, #28101c 52%, #10070c);
     transition: opacity .75s ease, visibility .75s ease;
 }
-
 .opening-screen::before {
     content: "";
     position: absolute;
@@ -1823,16 +1575,13 @@ p {
     border: 1px solid rgba(229, 197, 142, .28);
     pointer-events: none;
 }
-
 .opening-screen.is-opening {
     pointer-events: none;
 }
-
 .opening-screen.is-hidden {
     opacity: 0;
     visibility: hidden;
 }
-
 .opening-stars {
     color: var(--gold);
     font-size: 22px;
@@ -1840,7 +1589,6 @@ p {
     opacity: .8;
     animation: openingTwinkle 2.5s ease-in-out infinite;
 }
-
 .opening-eyebrow,
 .opening-footer {
     color: var(--gold);
@@ -1848,7 +1596,6 @@ p {
     letter-spacing: 4px;
     text-align: center;
 }
-
 .opening-title {
     margin: 12px 0 8px;
     color: var(--bright-gold);
@@ -1857,7 +1604,6 @@ p {
     font-weight: 500;
     text-align: center;
 }
-
 .treasure-chest-button {
     position: relative;
     display: grid;
@@ -1871,7 +1617,6 @@ p {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
-
 .treasure-chest {
     position: relative;
     display: block;
@@ -1881,7 +1626,6 @@ p {
     filter: drop-shadow(0 24px 25px rgba(0, 0, 0, .48));
     animation: chestFloat 3s ease-in-out infinite;
 }
-
 .treasure-platform {
     position: absolute;
     bottom: 24px;
@@ -1894,7 +1638,6 @@ p {
     box-shadow: 0 0 28px rgba(229, 173, 75, .25), inset 0 0 12px rgba(255, 220, 150, .2);
     transform: translateX(-50%);
 }
-
 .chest-body {
     position: absolute;
     right: 0;
@@ -1908,7 +1651,6 @@ p {
     background: linear-gradient(135deg, #9a294d, #5b142f 58%, #350d20);
     box-shadow: inset 0 -10px 22px rgba(0, 0, 0, .25);
 }
-
 .chest-body::before {
     content: "";
     position: absolute;
@@ -1917,7 +1659,6 @@ p {
     border-radius: 0 0 6px 6px;
     pointer-events: none;
 }
-
 .chest-gold-band {
     position: absolute;
     top: 0;
@@ -1927,7 +1668,6 @@ p {
     background: linear-gradient(90deg, #9c6a2d, #ffe3a0, #bd8a43);
     box-shadow: 0 0 8px rgba(255, 218, 145, .35);
 }
-
 .chest-body::after {
     content: "";
     position: absolute;
@@ -1937,7 +1677,6 @@ p {
     width: 13px;
     background: linear-gradient(90deg, #9c6a2d, #ffe3a0, #bd8a43);
 }
-
 .chest-lid {
     position: absolute;
     top: 0;
@@ -1949,7 +1688,6 @@ p {
     transform-style: preserve-3d;
     transition: transform 1.15s cubic-bezier(.2, .8, .2, 1);
 }
-
 .chest-lid-top {
     position: absolute;
     top: 0;
@@ -1962,7 +1700,6 @@ p {
     transform: rotateX(10deg);
     box-shadow: inset 0 7px 12px rgba(255, 226, 176, .12);
 }
-
 .chest-lid-front {
     position: absolute;
     right: 0;
@@ -1972,7 +1709,6 @@ p {
     border: 2px solid #e7bd77;
     background: linear-gradient(90deg, #6e1838, #a83255 48%, #59122e);
 }
-
 .chest-lid-front::after {
     content: "";
     position: absolute;
@@ -1982,7 +1718,6 @@ p {
     height: 1px;
     background: rgba(255, 225, 165, .65);
 }
-
 .chest-lock {
     position: absolute;
     top: 49px;
@@ -1996,7 +1731,6 @@ p {
     box-shadow: 0 3px 9px rgba(0, 0, 0, .35);
     transform: translateX(-50%);
 }
-
 .chest-lock::before {
     content: "";
     position: absolute;
@@ -2008,7 +1742,6 @@ p {
     border-bottom: 0;
     border-radius: 12px 12px 0 0;
 }
-
 .chest-lock span {
     position: absolute;
     top: 9px;
@@ -2018,7 +1751,6 @@ p {
     border-radius: 4px;
     background: #5a1730;
 }
-
 .chest-gem {
     position: absolute;
     top: 43px;
@@ -2027,7 +1759,6 @@ p {
     font-size: 18px;
     text-shadow: 0 0 9px rgba(255, 226, 160, .7);
 }
-
 .chest-glow {
     position: absolute;
     bottom: 40px;
@@ -2041,29 +1772,23 @@ p {
     transform: translateX(-50%);
     transition: opacity .45s ease;
 }
-
 .treasure-chest-button:hover .treasure-chest {
     filter: drop-shadow(0 24px 30px rgba(229, 197, 142, .22));
 }
-
 .treasure-chest-button:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 8px;
 }
-
 .opening-screen.is-opening .treasure-chest {
     animation: chestOpenLift .9s ease forwards;
 }
-
 .opening-screen.is-opening .chest-lid {
     transform: translateY(-65px) rotateX(62deg) rotateZ(-8deg);
 }
-
 .opening-screen.is-opening .chest-glow {
     opacity: 1;
     animation: chestLight .8s ease-in-out infinite alternate;
 }
-
 .opening-hint {
     margin: 4px 0 0;
     color: var(--soft-ivory);
@@ -2072,54 +1797,30 @@ p {
     font-style: italic;
     text-align: center;
 }
-
 .opening-footer {
     position: absolute;
     bottom: 35px;
     font-size: 8px;
     letter-spacing: 3px;
 }
-
 @keyframes chestFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(-.5deg);
-    }
-
-    50% {
-        transform: translateY(-9px) rotate(.5deg);
-    }
+    0%, 100% { transform: translateY(0) rotate(-.5deg); }
+    50% { transform: translateY(-9px) rotate(.5deg); }
 }
-
 @keyframes chestOpenLift {
-    to {
-        transform: translateY(-5px) scale(1.04);
-    }
+    to { transform: translateY(-5px) scale(1.04); }
 }
-
 @keyframes chestLight {
-    from {
-        box-shadow: 0 0 25px 13px rgba(255, 221, 145, .35);
-    }
-
-    to {
-        box-shadow: 0 0 55px 32px rgba(255, 221, 145, .8);
-    }
+    from { box-shadow: 0 0 25px 13px rgba(255, 221, 145, .35); }
+    to { box-shadow: 0 0 55px 32px rgba(255, 221, 145, .8); }
 }
-
 @keyframes openingTwinkle {
-    0%, 100% {
-        opacity: .45;
-        transform: scale(.96);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.04);
-    }
+    0%, 100% { opacity: .45; transform: scale(.96); }
+    50% { opacity: 1; transform: scale(1.04); }
 }
 
 
-/* Birthday hats: small, upright, and placed at the TOP-LEFT of each photo. */
+/* Birthday hats: upright at the TOP-LEFT of the six selected photos. */
 .photo-side {
     position: relative;
     overflow: visible;
@@ -2127,13 +1828,13 @@ p {
 
 .birthday-hat {
     position: absolute;
-    top: 17px;
-    left: 17px;
+    top: 12px;
+    left: 12px;
     right: auto;
-    z-index: 30;
+    z-index: 20;
     display: block;
-    width: 54px;
-    height: 66px;
+    width: 58px;
+    height: 72px;
     transform: rotate(-7deg);
     transform-origin: 50% 100%;
     animation: miniHatWiggle 2.5s ease-in-out infinite;
@@ -2144,7 +1845,7 @@ p {
     content: "";
     position: absolute;
     top: 10px;
-    left: 5px;
+    left: 7px;
     width: 44px;
     height: 55px;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -2161,7 +1862,7 @@ p {
     content: "";
     position: absolute;
     top: 1px;
-    left: 21px;
+    left: 24px;
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -2170,25 +1871,21 @@ p {
 }
 
 @keyframes miniHatWiggle {
-    0%, 100% {
-        transform: rotate(-7deg);
-    }
-
-    50% {
-        transform: rotate(-2deg);
-    }
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(-2deg); }
 }
 
 @media (max-width: 520px) {
     .birthday-hat {
-        top: 14px;
-        left: 13px;
+        top: 9px;
+        left: 9px;
+        right: auto;
         transform: scale(.85) rotate(-7deg);
         transform-origin: top left;
     }
 }
 
-/* Gentle hearts on the chest intro; the original website decorations stay unchanged. */
+/* Floating hearts are added to the chest intro only. */
 .opening-heart {
     position: absolute;
     z-index: 2;
@@ -2201,17 +1898,7 @@ p {
 }
 
 @keyframes openingHeartFloat {
-    0% {
-        opacity: 0;
-        transform: translateY(18px) scale(.7) rotate(-12deg);
-    }
-
-    20%, 75% {
-        opacity: .85;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-75px) scale(1.15) rotate(12deg);
-    }
+    0% { opacity: 0; transform: translateY(18px) scale(.7) rotate(-12deg); }
+    20%, 75% { opacity: .85; }
+    100% { opacity: 0; transform: translateY(-75px) scale(1.15) rotate(12deg); }
 }

@@ -331,6 +331,7 @@ document.querySelectorAll(".scrap-card").forEach((card) => {
         }
     });
 });
+
 // ========================================
 // TYPEWRITER LETTERS
 // ========================================
@@ -441,17 +442,25 @@ if (backgroundMusic) {
         });
     }
 
-    // Start music after the visitor interacts with the website.
-    document.addEventListener("click", startMusic, { once: true });
-    document.addEventListener("keydown", startMusic, { once: true });
+    function pauseMusic() {
+        backgroundMusic.pause();
+    }
 
-    // Keep music playing if it unexpectedly pauses,
-    // except while the video is playing.
-    backgroundMusic.addEventListener("pause", () => {
-        if (!ourVideo || ourVideo.paused || ourVideo.ended) {
-            backgroundMusic.play().catch(() => {});
-        }
-    });
+    if (ourVideo) {
+        ourVideo.addEventListener("play", pauseMusic);
+
+        ourVideo.addEventListener("pause", () => {
+            startMusic();
+        });
+
+        ourVideo.addEventListener("ended", () => {
+            startMusic();
+        });
+    }
+}
+        });
+    }
+
 }
 
 if (ourVideo && backgroundMusic) {
