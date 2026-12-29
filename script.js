@@ -1,3 +1,29 @@
+
+// ========================================
+// FIRST-SCREEN TREASURE CHEST INTRO
+// ========================================
+
+const openingScreen = document.getElementById("openingScreen");
+const openTreasureChestButton = document.getElementById("openTreasureChest");
+let treasureChestOpened = false;
+
+if (openingScreen && openTreasureChestButton) {
+    openTreasureChestButton.addEventListener("click", () => {
+        if (treasureChestOpened) return;
+        treasureChestOpened = true;
+        openingScreen.classList.add("is-opening");
+        openingScreen.setAttribute("aria-hidden", "true");
+
+        const openingHint = document.getElementById("openingHint");
+        if (openingHint) openingHint.textContent = "A little world made just for you... ♡";
+
+        window.setTimeout(() => {
+            openingScreen.classList.add("is-hidden");
+            window.setTimeout(() => openingScreen.remove(), 800);
+        }, 1250);
+    });
+}
+
 // ========================================
 // CHAPTER NAVIGATION
 // ========================================
