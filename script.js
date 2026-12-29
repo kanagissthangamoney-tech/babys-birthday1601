@@ -1,4 +1,4 @@
-// ========================================
+//// ========================================
 // FIRST-SCREEN TREASURE CHEST INTRO
 // ========================================
 
@@ -41,7 +41,8 @@ function launchChestFireworks() {
         return;
     }
 
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    // Reduced pixel ratio to lower the rendering workload.
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
     const particles = [];
     const colours = [
         "#ff3d91",
@@ -57,7 +58,9 @@ function launchChestFireworks() {
 
     function createBurst(x, y) {
         const colour = colours[Math.floor(Math.random() * colours.length)];
-        const count = 90;
+
+        // Reduced from 90 particles per burst to 38.
+        const count = 38;
 
         for (let i = 0; i < count; i++) {
             const angle = Math.PI * 2 * i / count;
@@ -133,7 +136,9 @@ function launchChestFireworks() {
             context.lineTo(particle.x, particle.y);
             context.strokeStyle = particle.colour;
             context.lineWidth = particle.size;
-            context.shadowBlur = 12;
+
+            // Reduced glow for smoother rendering.
+            context.shadowBlur = 3;
             context.shadowColor = particle.colour;
             context.stroke();
 
@@ -448,39 +453,10 @@ if (backgroundMusic) {
 
     if (ourVideo) {
         ourVideo.addEventListener("play", pauseMusic);
-
-        ourVideo.addEventListener("pause", () => {
-            startMusic();
-        });
-
-        ourVideo.addEventListener("ended", () => {
-            startMusic();
-        });
+        ourVideo.addEventListener("pause", startMusic);
+        ourVideo.addEventListener("ended", startMusic);
     }
 }
-        });
-    }
-
-}
-
-if (ourVideo && backgroundMusic) {
-    // Pause background music when the video starts.
-    ourVideo.addEventListener("play", () => {
-        backgroundMusic.pause();
-    });
-
-    // Resume background music if the video is paused.
-    ourVideo.addEventListener("pause", () => {
-        backgroundMusic.play().catch(() => {});
-    });
-
-    // Resume background music when the video finishes.
-    ourVideo.addEventListener("ended", () => {
-        backgroundMusic.play().catch(() => {});
-    });
-}
-
-
 // ========================================
 // FLOATING HEARTS ONLY ON THE MAIN WEBSITE
 // ========================================
@@ -511,10 +487,12 @@ function createFloatingHeart() {
     }, duration * 1000 + 500);
 }
 
-window.setInterval(createFloatingHeart, 650);
+if (floatingDecor) {
+    window.setInterval(createFloatingHeart, 650);
 
-for (let i = 0; i < 5; i++) {
-    window.setTimeout(createFloatingHeart, i * 500);
+    for (let i = 0; i < 5; i++) {
+        window.setTimeout(createFloatingHeart, i * 500);
+    }
 }
 
 
@@ -533,6 +511,15 @@ const birthdayCountdown = document.getElementById("birthdayCountdown");
 const birthdayDate = new Date(2027, 0, 16, 0, 0, 0);
 
 function updateCountdown() {
+    if (
+        !countdownDays ||
+        !countdownHours ||
+        !countdownMinutes ||
+        !countdownSeconds ||
+        !countdownMessage ||
+        !birthdayCountdown
+    ) return;
+
     const now = new Date();
     const difference = birthdayDate.getTime() - now.getTime();
 
@@ -591,6 +578,13 @@ if (blowCandleButton) {
     blowCandleButton.addEventListener("click", () => {
         if (candleBlown) return;
 
+        if (
+            !candleCountdown ||
+            !candleFlame ||
+            !celebrationMessage ||
+            !celebrationContinue
+        ) return;
+
         candleBlown = true;
         blowCandleButton.disabled = true;
         blowCandleButton.textContent = "Make your wish, Baby ♡";
@@ -630,7 +624,7 @@ if (blowCandleButton) {
 const finalKissButton = document.getElementById("finalKissButton");
 const finalKissMessage = document.getElementById("finalKissMessage");
 
-if (finalKissButton) {
+if (finalKissButton && finalKissMessage) {
     finalKissButton.addEventListener("click", () => {
         finalKissMessage.textContent =
             "MUAHHH! 💋💋💋 Consider yourself kissed a million times.";
@@ -646,5 +640,8 @@ if (finalKissButton) {
 }
 
 
-// Set the initial chapter and navigation state.
+// ========================================
+// SET THE INITIAL CHAPTER
+// ========================================
+
 showChapter(0);
