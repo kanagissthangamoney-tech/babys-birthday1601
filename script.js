@@ -6,59 +6,195 @@ const openingScreen = document.getElementById("openingScreen");
 const openTreasureChestButton = document.getElementById("openTreasureChest");
 let treasureChestOpened = false;
 
+// Add gentle floating hearts to the chest intro only.
+if (openingScreen) {
+    const openingHeartSymbols = ["♡", "♥", "✧", "♡", "✦", "♥"];
+
+    openingHeartSymbols.forEach((symbol, index) => {
+        const heart = document.createElement("span");
+        heart.className = "opening-heart";
+        heart.textContent = symbol;
+        heart.style.left = `${10 + index * 15}%`;
+        heart.style.top = `${24 + (index % 3) * 19}%`;
+        heart.style.setProperty("--heart-size", `${15 + (index % 3) * 6}px`);
+        heart.style.setProperty("--heart-duration", `${4.5 + (index % 3) * 0.8}s`);
+        heart.style.setProperty("--heart-delay", `${index * 0.45}s`);
+        openingScreen.appendChild(heart);
+    });
+}
+
+// Particle fireworks with pink and champagne trails.
 function launchChestFireworks() {
     if (!openingScreen) return;
 
-    const colours = ["#f5dfb6", "#e5c58e", "#ff7899", "#ffffff", "#d98aa5"];
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText =
+        "position:absolute;inset:0;width:100%;height:100%;z-index:120;pointer-events:none;";
 
-    for (let burst = 0; burst < 7; burst++) {
+    openingScreen.appendChild(canvas);
+
+    const context = canvas.getContext("2d");
+
+    if (!context) {
+        canvas.remove();
+        return;
+    }
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const particles = [];
+    const colours = [
+        "#ff3d91",
+        "#ff6bb5",
+        "#ffb0d5",
+        "#f6d58b",
+        "#fff1d6"
+    ];
+
+    canvas.width = openingScreen.clientWidth * ratio;
+    canvas.height = openingScreen.clientHeight * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+    function createBurst(x, y) {
+        const colour = colours[Math.floor(Math.random() * colours.length)];
+        const count = 90;
+
+        for (let i = 0; i < count; i++) {
+            const angle = Math.PI * 2 * i / count;
+            const speed = 1.2 + Math.random() * 4.2;
+            const life = 55 + Math.random() * 35;
+
+            particles.push({
+                x,
+                y,
+                oldX: x,
+                oldY: y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                life,
+                maxLife: life,
+                colour,
+                size: 0.8 + Math.random() * 1.5
+            });
+        }
+    }
+
+    const positions = [
+        [.23, .30],
+        [.73, .25],
+        [.50, .19],
+        [.34, .58],
+        [.78, .58],
+        [.53, .42]
+    ];
+
+    let burstsRemaining = positions.length;
+
+    positions.forEach((point, index) => {
         window.setTimeout(() => {
-            const firework = document.createElement("span");
-            firework.className = "chest-firework";
-            firework.style.left = `${12 + Math.random() * 76}%`;
-            firework.style.top = `${15 + Math.random() * 55}%`;
-            firework.style.setProperty("--firework-colour", colours[burst % colours.length]);
-            openingScreen.appendChild(firework);
+            createBurst(
+                openingScreen.clientWidth * point[0],
+                openingScreen.clientHeight * point[1]
+            );
 
-            window.setTimeout(() => firework.remove(), 1300);
-        }, burst * 150);
+            burstsRemaining--;
+        }, index * 240);
+    });
+
+    function animate() {
+        context.clearRect(
+            0,
+            0,
+            openingScreen.clientWidth,
+            openingScreen.clientHeight
+        );
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const particle = particles[i];
+
+            particle.oldX = particle.x;
+            particle.oldY = particle.y;
+
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            particle.vy += .035;
+            particle.vx *= .992;
+            particle.vy *= .992;
+            particle.life--;
+
+            context.globalAlpha = Math.max(
+                0,
+                particle.life / particle.maxLife
+            );
+
+            context.beginPath();
+            context.moveTo(particle.oldX, particle.oldY);
+            context.lineTo(particle.x, particle.y);
+            context.strokeStyle = particle.colour;
+            context.lineWidth = particle.size;
+            context.shadowBlur = 12;
+            context.shadowColor = particle.colour;
+            context.stroke();
+
+            context.beginPath();
+            context.arc(particle.x, particle.y, 1.5, 0, Math.PI * 2);
+            context.fillStyle = particle.colour;
+            context.fill();
+
+            if (particle.life <= 0) {
+                particles.splice(i, 1);
+            }
+        }
+
+        context.globalAlpha = 1;
+        context.shadowBlur = 0;
+
+        if (particles.length || burstsRemaining) {
+            window.requestAnimationFrame(animate);
+        } else {
+            canvas.remove();
+        }
     }
 
-    for (let i = 0; i < 28; i++) {
-        const sparkle = document.createElement("span");
-        sparkle.className = "chest-confetti";
-        sparkle.textContent = ["♡", "✦", "♥", "✧"][i % 4];
-        sparkle.style.left = `${Math.random() * 100}%`;
-        sparkle.style.setProperty("--fall-duration", `${1.5 + Math.random() * 1.5}s`);
-        sparkle.style.setProperty("--fall-delay", `${Math.random() * 0.5}s`);
-        openingScreen.appendChild(sparkle);
-
-        window.setTimeout(() => sparkle.remove(), 3500);
-    }
+    window.requestAnimationFrame(animate);
 }
 
+// Open the chest, start the music, and launch the fireworks.
 if (openingScreen && openTreasureChestButton) {
     openTreasureChestButton.addEventListener("click", () => {
         if (treasureChestOpened) return;
 
         treasureChestOpened = true;
-        openingScreen.classList.add("is-opening");
-        openingScreen.setAttribute("aria-hidden", "true");
 
-        const openingHint = document.getElementById("openingHint");
-        if (openingHint) {
-            openingHint.textContent = "A little world made just for you... ♡";
+        const backgroundMusic = document.getElementById("backgroundMusic");
+
+        if (backgroundMusic) {
+            backgroundMusic.volume = 0.35;
+            backgroundMusic.loop = true;
+            backgroundMusic.play().catch(() => {});
         }
 
         launchChestFireworks();
 
+        openingScreen.classList.add("is-opening");
+        openingScreen.setAttribute("aria-hidden", "true");
+
+        const openingHint = document.getElementById("openingHint");
+
+        if (openingHint) {
+            openingHint.textContent = "A little world made just for you... ♡";
+        }
+
         window.setTimeout(() => {
             openingScreen.classList.add("is-hidden");
-            window.setTimeout(() => openingScreen.remove(), 800);
-        }, 1800);
+
+            window.setTimeout(() => {
+                openingScreen.remove();
+            }, 800);
+        }, 1250);
     });
 }
-
 
 // ========================================
 // CHAPTER NAVIGATION
@@ -76,8 +212,14 @@ function showChapter(index) {
 
     chapters.forEach((chapter, i) => {
         chapter.classList.toggle("active", i === index);
-        chapter.setAttribute("aria-hidden", i === index ? "false" : "true");
-        if (i === index) chapter.scrollTop = 0;
+        chapter.setAttribute(
+            "aria-hidden",
+            i === index ? "false" : "true"
+        );
+
+        if (i === index) {
+            chapter.scrollTop = 0;
+        }
     });
 
     dots.forEach((dot, i) => {
@@ -86,18 +228,17 @@ function showChapter(index) {
 
     currentChapter = index;
 
-    if (prevButton) {
-        prevButton.disabled = currentChapter === 0;
-        prevButton.textContent = "Previous";
-    }
+    prevButton.disabled = currentChapter === 0;
+    nextButton.disabled = currentChapter === chapters.length - 1;
 
-    if (nextButton) {
-        nextButton.disabled = currentChapter === chapters.length - 1;
-        nextButton.textContent = "Next";
-    }
+    prevButton.textContent = "Previous";
+    nextButton.textContent = "Next";
 
     // Pause the personal video if he leaves its page.
-    if (ourVideo && index !== chapters.findIndex(chapter => chapter.id === "our-video")) {
+    if (
+        ourVideo &&
+        index !== chapters.findIndex(chapter => chapter.id === "our-video")
+    ) {
         ourVideo.pause();
     }
 
@@ -111,31 +252,40 @@ function showChapter(index) {
     }
 }
 
-if (prevButton) {
-    prevButton.addEventListener("click", () => showChapter(currentChapter - 1));
-}
+prevButton.addEventListener("click", () => {
+    showChapter(currentChapter - 1);
+});
 
-if (nextButton) {
-    nextButton.addEventListener("click", () => showChapter(currentChapter + 1));
-}
+nextButton.addEventListener("click", () => {
+    showChapter(currentChapter + 1);
+});
 
 dots.forEach((dot) => {
-    dot.addEventListener("click", () => showChapter(Number(dot.dataset.chapter)));
+    dot.addEventListener("click", () => {
+        showChapter(Number(dot.dataset.chapter));
+    });
 });
 
 document.querySelectorAll("[data-go]").forEach((button) => {
     button.addEventListener("click", () => {
         const target = document.getElementById(button.dataset.go);
         const index = chapters.indexOf(target);
-        if (index !== -1) showChapter(index);
+
+        if (index !== -1) {
+            showChapter(index);
+        }
     });
 });
 
 document.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowRight") showChapter(currentChapter + 1);
-    if (event.key === "ArrowLeft") showChapter(currentChapter - 1);
-});
+    if (event.key === "ArrowRight") {
+        showChapter(currentChapter + 1);
+    }
 
+    if (event.key === "ArrowLeft") {
+        showChapter(currentChapter - 1);
+    }
+});
 
 // ========================================
 // GIFT BOX OPENING
@@ -151,23 +301,28 @@ if (openGiftBoxButton && giftBox) {
 
         giftOpened = true;
         giftBox.classList.add("gift-open");
+
         openGiftBoxButton.textContent = "A little magic for you... ♡";
         openGiftBoxButton.disabled = true;
 
         window.setTimeout(() => {
-            const greetingIndex = chapters.findIndex(chapter => chapter.id === "birthday-greeting");
-            showChapter(greetingIndex);
+            showChapter(
+                chapters.findIndex(
+                    chapter => chapter.id === "birthday-greeting"
+                )
+            );
         }, 1450);
     });
 }
-
 
 // ========================================
 // SCRAPBOOK PHOTO FLIP
 // ========================================
 
 document.querySelectorAll(".scrap-card").forEach((card) => {
-    card.addEventListener("click", () => card.classList.toggle("open"));
+    card.addEventListener("click", () => {
+        card.classList.toggle("open");
+    });
 
     card.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
@@ -176,8 +331,6 @@ document.querySelectorAll(".scrap-card").forEach((card) => {
         }
     });
 });
-
-
 // ========================================
 // TYPEWRITER LETTERS
 // ========================================
@@ -188,8 +341,12 @@ function startTypewriter(containerSelector, replayButtonId) {
     const container = document.querySelector(containerSelector);
     if (!container) return;
 
+    // Stop an earlier run of this same letter.
     const oldRun = typewriterRuns.get(containerSelector);
-    if (oldRun) window.clearTimeout(oldRun);
+
+    if (oldRun) {
+        window.clearTimeout(oldRun);
+    }
 
     const paragraphs = Array.from(container.querySelectorAll("p"));
 
@@ -197,6 +354,7 @@ function startTypewriter(containerSelector, replayButtonId) {
         if (!paragraph.dataset.fullText) {
             paragraph.dataset.fullText = paragraph.innerText.trim();
         }
+
         return paragraph.dataset.fullText;
     });
 
@@ -206,7 +364,10 @@ function startTypewriter(containerSelector, replayButtonId) {
     });
 
     const replayButton = document.getElementById(replayButtonId);
-    if (replayButton) replayButton.disabled = true;
+
+    if (replayButton) {
+        replayButton.disabled = true;
+    }
 
     let paragraphIndex = 0;
     let characterIndex = 0;
@@ -214,7 +375,10 @@ function startTypewriter(containerSelector, replayButtonId) {
 
     function typeNextCharacter() {
         if (paragraphIndex >= paragraphs.length) {
-            if (replayButton) replayButton.disabled = false;
+            if (replayButton) {
+                replayButton.disabled = false;
+            }
+
             typewriterRuns.delete(containerSelector);
             return;
         }
@@ -258,7 +422,7 @@ if (replayBirthdayLetter) {
 
 // ========================================
 // BACKGROUND MUSIC & VIDEO
-// Music plays continuously throughout the website.
+// Music starts after the chest is clicked.
 // It pauses only while the video is playing.
 // ========================================
 
@@ -291,14 +455,17 @@ if (backgroundMusic) {
 }
 
 if (ourVideo && backgroundMusic) {
+    // Pause background music when the video starts.
     ourVideo.addEventListener("play", () => {
         backgroundMusic.pause();
     });
 
+    // Resume background music if the video is paused.
     ourVideo.addEventListener("pause", () => {
         backgroundMusic.play().catch(() => {});
     });
 
+    // Resume background music when the video finishes.
     ourVideo.addEventListener("ended", () => {
         backgroundMusic.play().catch(() => {});
     });
@@ -317,7 +484,9 @@ function createFloatingHeart() {
 
     const heart = document.createElement("span");
     heart.className = "floating-piece";
-    heart.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+
+    heart.textContent =
+        heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
 
     const size = Math.random() * 18 + 12;
     const duration = Math.random() * 5 + 7;
@@ -327,7 +496,10 @@ function createFloatingHeart() {
     heart.style.animationDuration = `${duration}s`;
 
     floatingDecor.appendChild(heart);
-    window.setTimeout(() => heart.remove(), duration * 1000 + 500);
+
+    window.setTimeout(() => {
+        heart.remove();
+    }, duration * 1000 + 500);
 }
 
 window.setInterval(createFloatingHeart, 650);
@@ -348,14 +520,10 @@ const countdownSeconds = document.getElementById("countdownSeconds");
 const countdownMessage = document.getElementById("countdownMessage");
 const birthdayCountdown = document.getElementById("birthdayCountdown");
 
+// Midnight at the start of 16 January 2027, in the visitor's local time.
 const birthdayDate = new Date(2027, 0, 16, 0, 0, 0);
 
 function updateCountdown() {
-    if (!countdownDays || !countdownHours || !countdownMinutes ||
-        !countdownSeconds || !countdownMessage || !birthdayCountdown) {
-        return;
-    }
-
     const now = new Date();
     const difference = birthdayDate.getTime() - now.getTime();
 
@@ -364,15 +532,29 @@ function updateCountdown() {
         countdownHours.textContent = "00";
         countdownMinutes.textContent = "00";
         countdownSeconds.textContent = "00";
-        countdownMessage.textContent = "It's your day, Baby! Happy Birthday! ♡";
+
+        countdownMessage.textContent =
+            "It's your day, Baby! Happy Birthday! ♡";
+
         birthdayCountdown.classList.add("countdown-complete");
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
 
     countdownDays.textContent = String(days).padStart(2, "0");
     countdownHours.textContent = String(hours).padStart(2, "0");
@@ -393,11 +575,10 @@ const candleCountdown = document.getElementById("candleCountdown");
 const candleFlame = document.getElementById("candleFlame");
 const celebrationMessage = document.getElementById("celebrationMessage");
 const celebrationContinue = document.getElementById("celebrationContinue");
+
 let candleBlown = false;
 
-if (blowCandleButton && candleCountdown && candleFlame &&
-    celebrationMessage && celebrationContinue) {
-
+if (blowCandleButton) {
     blowCandleButton.addEventListener("click", () => {
         if (candleBlown) return;
 
@@ -415,6 +596,7 @@ if (blowCandleButton && candleCountdown && candleFlame &&
                 candleCountdown.textContent = String(count);
             } else {
                 window.clearInterval(countTimer);
+
                 candleCountdown.textContent = "Wish made! ♡";
                 candleFlame.classList.add("flame-out");
 
@@ -423,7 +605,9 @@ if (blowCandleButton && candleCountdown && candleFlame &&
 
                 celebrationContinue.hidden = false;
                 celebrationContinue.classList.add("continue-reveal");
-                blowCandleButton.textContent = "Your wish is on its way ✨";
+
+                blowCandleButton.textContent =
+                    "Your wish is on its way ✨";
             }
         }, 1000);
     });
@@ -437,13 +621,15 @@ if (blowCandleButton && candleCountdown && candleFlame &&
 const finalKissButton = document.getElementById("finalKissButton");
 const finalKissMessage = document.getElementById("finalKissMessage");
 
-if (finalKissButton && finalKissMessage) {
+if (finalKissButton) {
     finalKissButton.addEventListener("click", () => {
         finalKissMessage.textContent =
             "MUAHHH! 💋💋💋 Consider yourself kissed a million times.";
 
         finalKissMessage.classList.remove("kiss-message-pop");
+
         void finalKissMessage.offsetWidth;
+
         finalKissMessage.classList.add("kiss-message-pop");
 
         finalKissButton.textContent = "One more? 💋";

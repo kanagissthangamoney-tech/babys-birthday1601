@@ -534,6 +534,40 @@ p {
     font-size: 20px;
     font-style: italic;
 }
+.video-content h2 {
+    margin: 8px 0;
+}
+
+.video-intro {
+    margin: 10px auto 22px;
+    color: var(--soft-ivory);
+    font-size: 14px;
+}
+
+.video-frame {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 9px;
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #d8b77f, #58283a, #e5c58e);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .45);
+}
+.video-frame video {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+    border-radius: 2px;
+    background: #10090c;
+}
+
+.video-caption {
+    margin-top: 15px;
+    color: var(--bright-gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-style: italic;
+}
 
 /* FINAL BIRTHDAY PAGE */
 
@@ -666,6 +700,7 @@ p {
         transform: translate3d(-18px, -110vh, 0) rotate(-8deg) scale(1.15);
     }
 }
+
 /* RESPONSIVE */
 
 @media (max-width: 850px) {
@@ -1157,13 +1192,23 @@ p {
 }
 
 @keyframes giftHover {
-    0%, 100% { transform: translateY(0) rotate(-1deg); }
-    50% { transform: translateY(-10px) rotate(1deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1deg);
+    }
 }
 
 @keyframes giftGlow {
-    from { box-shadow: 0 0 22px 12px rgba(255, 224, 164, .35); }
-    to { box-shadow: 0 0 48px 28px rgba(255, 224, 164, .8); }
+    from {
+        box-shadow: 0 0 22px 12px rgba(255, 224, 164, .35);
+    }
+
+    to {
+        box-shadow: 0 0 48px 28px rgba(255, 224, 164, .8);
+    }
 }
 
 .greeting-hearts {
@@ -1175,8 +1220,15 @@ p {
 }
 
 @keyframes greetingPulse {
-    0%, 100% { transform: scale(1); opacity: .8; }
-    50% { transform: scale(1.12); opacity: 1; }
+    0%, 100% {
+        transform: scale(1);
+        opacity: .8;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
 }
 
 .big-birthday-title {
@@ -1233,8 +1285,15 @@ p {
 }
 
 @keyframes cakeEntrance {
-    from { opacity: 0; transform: translateY(25px) scale(.9); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
 .cake {
@@ -1242,7 +1301,9 @@ p {
     left: 50%;
     border: 2px solid rgba(255, 226, 190, .85);
     transform: translateX(-50%);
-    box-shadow: inset 0 -10px 0 rgba(80, 17, 39, .12), 0 9px 18px rgba(0, 0, 0, .22);
+    box-shadow:
+        inset 0 -10px 0 rgba(80, 17, 39, .12),
+        0 9px 18px rgba(0, 0, 0, .22);
 }
 
 .cake-top {
@@ -1304,11 +1365,6 @@ p {
     content: "";
     opacity: .9;
 }
-    height: 8px;
-    background: #ffe4c3;
-    content: "";
-    opacity: .9;
-}
 
 .cake-plate {
     position: absolute;
@@ -1332,7 +1388,11 @@ p {
     height: 54px;
     border: 1px solid #f3d8a7;
     border-radius: 4px 4px 2px 2px;
-    background: repeating-linear-gradient(135deg, #f5dfb6 0 7px, #a94462 7px 13px);
+    background: repeating-linear-gradient(
+        135deg,
+        #f5dfb6 0 7px,
+        #a94462 7px 13px
+    );
     transform: translateX(-50%);
 }
 
@@ -1353,7 +1413,12 @@ p {
     width: 15px;
     height: 23px;
     border-radius: 50% 50% 45% 45%;
-    background: radial-gradient(ellipse at 50% 70%, #fff5bf 0 20%, #ffc65c 45%, #ff6e42 78%);
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff5bf 0 20%,
+        #ffc65c 45%,
+        #ff6e42 78%
+    );
     box-shadow: 0 0 13px 5px rgba(255, 175, 75, .55);
     transform: translateX(-50%);
     transform-origin: 50% 100%;
@@ -1367,8 +1432,15 @@ p {
 }
 
 @keyframes flameDance {
-    from { rotate: -5deg; scale: .95 1.05; }
-    to { rotate: 6deg; scale: 1.05 .95; }
+    from {
+        rotate: -5deg;
+        scale: .95 1.05;
+    }
+
+    to {
+        rotate: 6deg;
+        scale: 1.05 .95;
+    }
 }
 
 .cake-sparkles {
@@ -1383,8 +1455,15 @@ p {
 }
 
 @keyframes sparkleGlow {
-    0%, 100% { opacity: .45; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-7px); }
+    0%, 100% {
+        opacity: .45;
+        transform: translateY(0);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translateY(-7px);
+    }
 }
 
 .candle-countdown {
@@ -1419,25 +1498,95 @@ p {
     animation: celebrationFloat 6s ease-in-out infinite;
 }
 
-.flower { font-size: clamp(25px, 4vw, 42px); }
-.kiss { font-size: clamp(25px, 3.5vw, 38px); }
-.heart { color: #ff7899; font-size: 34px; text-shadow: 0 0 16px rgba(255, 102, 141, .5); }
-.sparkle { color: var(--bright-gold); font-size: 30px; }
+.flower {
+    font-size: clamp(25px, 4vw, 42px);
+}
 
-.flower-one { top: 13%; left: 4%; animation-delay: -1s; }
-.flower-two { top: 58%; right: 4%; animation-delay: -3s; }
-.flower-three { bottom: 4%; left: 12%; animation-delay: -4s; }
-.kiss-one { top: 20%; right: 12%; animation-delay: -2s; }
-.kiss-two { bottom: 12%; right: 17%; animation-delay: -4.5s; }
-.heart-one { top: 8%; left: 28%; animation-delay: -2s; }
-.heart-two { bottom: 15%; left: 34%; animation-delay: -3.5s; }
-.heart-three { top: 45%; right: 23%; animation-delay: -1.5s; }
-.sparkle-one { top: 36%; left: 12%; animation-delay: -2.5s; }
-.sparkle-two { bottom: 24%; right: 8%; animation-delay: -3s; }
+.kiss {
+    font-size: clamp(25px, 3.5vw, 38px);
+}
+
+.heart {
+    color: #ff7899;
+    font-size: 34px;
+    text-shadow: 0 0 16px rgba(255, 102, 141, .5);
+}
+
+.sparkle {
+    color: var(--bright-gold);
+    font-size: 30px;
+}
+
+.flower-one {
+    top: 13%;
+    left: 4%;
+    animation-delay: -1s;
+}
+
+.flower-two {
+    top: 58%;
+    right: 4%;
+    animation-delay: -3s;
+}
+
+.flower-three {
+    bottom: 4%;
+    left: 12%;
+    animation-delay: -4s;
+}
+
+.kiss-one {
+    top: 20%;
+    right: 12%;
+    animation-delay: -2s;
+}
+
+.kiss-two {
+    bottom: 12%;
+    right: 17%;
+    animation-delay: -4.5s;
+}
+
+.heart-one {
+    top: 8%;
+    left: 28%;
+    animation-delay: -2s;
+}
+
+.heart-two {
+    bottom: 15%;
+    left: 34%;
+    animation-delay: -3.5s;
+}
+
+.heart-three {
+    top: 45%;
+    right: 23%;
+    animation-delay: -1.5s;
+}
+
+.sparkle-one {
+    top: 36%;
+    left: 12%;
+    animation-delay: -2.5s;
+}
+
+.sparkle-two {
+    bottom: 24%;
+    right: 8%;
+    animation-delay: -3s;
+}
 
 @keyframes celebrationFloat {
-    0%, 100% { transform: translateY(8px) rotate(-8deg) scale(.92); opacity: .55; }
-    50% { transform: translateY(-24px) rotate(9deg) scale(1.12); opacity: 1; }
+    0%, 100% {
+        transform: translateY(8px) rotate(-8deg) scale(.92);
+        opacity: .55;
+    }
+
+    50% {
+        transform: translateY(-24px) rotate(9deg) scale(1.12);
+        opacity: 1;
+    }
 }
 
 .celebration-continue {
@@ -1449,12 +1598,19 @@ p {
 }
 
 .continue-reveal {
-    animation: pageAppear .7s ease both, continueGlow 2s ease-in-out infinite;
+    animation:
+        pageAppear .7s ease both,
+        continueGlow 2s ease-in-out infinite;
 }
 
 @keyframes continueGlow {
-    0%, 100% { box-shadow: 0 0 0 rgba(229, 197, 142, 0); }
-    50% { box-shadow: 0 0 24px rgba(229, 197, 142, .35); }
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(229, 197, 142, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 24px rgba(229, 197, 142, .35);
+    }
 }
 
 .celebration-forever-note {
@@ -1487,11 +1643,25 @@ p {
 }
 
 @keyframes lastHeartBeat {
-    0%, 100% { transform: scale(1); }
-    12% { transform: scale(1.12); }
-    24% { transform: scale(1); }
-    36% { transform: scale(1.16); }
-    52% { transform: scale(1); }
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    12% {
+        transform: scale(1.12);
+    }
+
+    24% {
+        transform: scale(1);
+    }
+
+    36% {
+        transform: scale(1.16);
+    }
+
+    52% {
+        transform: scale(1);
+    }
 }
 
 .final-kiss-message {
@@ -1507,8 +1677,15 @@ p {
 }
 
 @keyframes kissPop {
-    from { opacity: 0; transform: scale(.75) translateY(10px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from {
+        opacity: 0;
+        transform: scale(.75) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .main-button:disabled {
@@ -1519,31 +1696,97 @@ p {
 
 /* Keep the added pages comfortable on tablets and smaller screens. */
 @media (max-width: 850px) {
-    .birthday-cake-scene { transform: scale(.9); transform-origin: center top; margin-bottom: -18px; }
-    .celebration-content { padding-bottom: 8px; }
-    .chapter-dots { gap: 7px; }
+    .birthday-cake-scene {
+        transform: scale(.9);
+        transform-origin: center top;
+        margin-bottom: -18px;
+    }
+
+    .celebration-content {
+        padding-bottom: 8px;
+    }
+
+    .chapter-dots {
+        gap: 7px;
+    }
 }
 
 @media (max-width: 520px) {
-    .gift-box-wrap { min-height: 205px; }
-    .gift-box { transform: scale(.86); }
-    .big-birthday-title { font-size: 58px; }
-    .birthday-cake-scene { transform: scale(.78); margin-bottom: -45px; }
-    .celebration-content h2 { font-size: 38px; }
-    .celebration-content .eyebrow { letter-spacing: 2px; }
-    .celebration-intro { font-size: 17px; }
-    .candle-countdown { font-size: 21px; }
-    .celebration-message { font-size: 17px; }
-    .chapter-navigation { gap: 5px; padding: 7px 7px; }
-    .chapter-dots { gap: 5px; }
-    .dot { width: 5px; height: 5px; }
-    .dot.active-dot { width: 12px; }
-    .nav-arrow { min-width: 54px; padding: 7px 5px; font-size: 8px; }
-    .second-letter-paper { padding: 18px 20px; }
-    .second-letter-text { font-size: 14px; line-height: 1.35; }
-    .second-letter-text p { margin-bottom: 6px; line-height: 1.35; }
-}
+    .gift-box-wrap {
+        min-height: 205px;
+    }
 
+    .gift-box {
+        transform: scale(.86);
+    }
+
+    .big-birthday-title {
+        font-size: 58px;
+    }
+
+    .birthday-cake-scene {
+        transform: scale(.78);
+        margin-bottom: -45px;
+    }
+
+    .celebration-content h2 {
+        font-size: 38px;
+    }
+
+    .celebration-content .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .celebration-intro {
+        font-size: 17px;
+    }
+
+    .candle-countdown {
+        font-size: 21px;
+    }
+
+    .celebration-message {
+        font-size: 17px;
+    }
+
+    .chapter-navigation {
+        gap: 5px;
+        padding: 7px 7px;
+    }
+
+    .chapter-dots {
+        gap: 5px;
+    }
+
+    .dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .dot.active-dot {
+        width: 12px;
+    }
+
+    .nav-arrow {
+        min-width: 54px;
+        padding: 7px 5px;
+        font-size: 8px;
+    }
+
+    .second-letter-paper {
+        padding: 18px 20px;
+    }
+
+    .second-letter-text {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    .second-letter-text p {
+        margin-bottom: 6px;
+        line-height: 1.35;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     .gift-box, .greeting-hearts, .celebrate-float, .last-heart,
     .candle-flame, .cake-sparkles {
@@ -1838,26 +2081,45 @@ p {
 }
 
 @keyframes chestFloat {
-    0%, 100% { transform: translateY(0) rotate(-.5deg); }
-    50% { transform: translateY(-9px) rotate(.5deg); }
+    0%, 100% {
+        transform: translateY(0) rotate(-.5deg);
+    }
+
+    50% {
+        transform: translateY(-9px) rotate(.5deg);
+    }
 }
 
 @keyframes chestOpenLift {
-    to { transform: translateY(-5px) scale(1.04); }
+    to {
+        transform: translateY(-5px) scale(1.04);
+    }
 }
 
 @keyframes chestLight {
-    from { box-shadow: 0 0 25px 13px rgba(255, 221, 145, .35); }
-    to { box-shadow: 0 0 55px 32px rgba(255, 221, 145, .8); }
+    from {
+        box-shadow: 0 0 25px 13px rgba(255, 221, 145, .35);
+    }
+
+    to {
+        box-shadow: 0 0 55px 32px rgba(255, 221, 145, .8);
+    }
 }
 
 @keyframes openingTwinkle {
-    0%, 100% { opacity: .45; transform: scale(.96); }
-    50% { opacity: 1; transform: scale(1.04); }
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.96);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.04);
+    }
 }
 
 
-/* Bigger upright birthday hats beside Polaroid photos */
+/* Birthday hats: small, upright, and placed at the TOP-LEFT of each photo. */
 .photo-side {
     position: relative;
     overflow: visible;
@@ -1865,13 +2127,14 @@ p {
 
 .birthday-hat {
     position: absolute;
-    top: 50%;
-    right: -42px;
-    z-index: 20;
+    top: 17px;
+    left: 17px;
+    right: auto;
+    z-index: 30;
     display: block;
-    width: 58px;
-    height: 72px;
-    transform: translateY(-50%);
+    width: 54px;
+    height: 66px;
+    transform: rotate(-7deg);
     transform-origin: 50% 100%;
     animation: miniHatWiggle 2.5s ease-in-out infinite;
     pointer-events: none;
@@ -1881,7 +2144,7 @@ p {
     content: "";
     position: absolute;
     top: 10px;
-    left: 7px;
+    left: 5px;
     width: 44px;
     height: 55px;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
@@ -1898,7 +2161,7 @@ p {
     content: "";
     position: absolute;
     top: 1px;
-    left: 24px;
+    left: 21px;
     width: 12px;
     height: 12px;
     border-radius: 50%;
@@ -1908,108 +2171,47 @@ p {
 
 @keyframes miniHatWiggle {
     0%, 100% {
-        transform: translateY(-50%) rotate(0deg);
+        transform: rotate(-7deg);
     }
+
     50% {
-        transform: translateY(-54%) rotate(2deg);
+        transform: rotate(-2deg);
     }
 }
 
 @media (max-width: 520px) {
     .birthday-hat {
-        right: -32px;
-        transform: translateY(-50%) scale(.9);
+        top: 14px;
+        left: 13px;
+        transform: scale(.85) rotate(-7deg);
+        transform-origin: top left;
     }
 }
 
-
-/* =====================================================
-   FIREWORKS AND BIRTHDAY SPARKLES WHEN THE CHEST OPENS
-   ===================================================== */
-
-.chest-firework {
+/* Gentle hearts on the chest intro; the original website decorations stay unchanged. */
+.opening-heart {
     position: absolute;
-    z-index: 110;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    z-index: 2;
+    color: #ff8db5;
+    font-size: var(--heart-size, 20px);
+    opacity: 0;
     pointer-events: none;
-    background: var(--firework-colour, #f5dfb6);
-    box-shadow:
-        0 0 8px 3px var(--firework-colour, #f5dfb6),
-        0 0 22px 8px rgba(245, 223, 182, .45);
-    animation: chestFireworkBurst 1.25s ease-out forwards;
+    text-shadow: 0 0 12px rgba(255, 105, 160, .8);
+    animation: openingHeartFloat var(--heart-duration, 5s) ease-in-out var(--heart-delay, 0s) infinite;
 }
 
-.chest-firework::before,
-.chest-firework::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    border: 2px solid var(--firework-colour, #f5dfb6);
-    animation: chestFireworkRing 1.15s ease-out forwards;
-}
-
-.chest-firework::after {
-    animation-delay: .12s;
-}
-
-@keyframes chestFireworkBurst {
+@keyframes openingHeartFloat {
     0% {
         opacity: 0;
-        transform: scale(.15);
+        transform: translateY(18px) scale(.7) rotate(-12deg);
     }
-    15% {
-        opacity: 1;
+
+    20%, 75% {
+        opacity: .85;
     }
+
     100% {
         opacity: 0;
-        transform: scale(5);
-    }
-}
-
-@keyframes chestFireworkRing {
-    0% {
-        opacity: 1;
-        transform: scale(.2);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(8);
-    }
-}
-
-.chest-confetti {
-    position: absolute;
-    z-index: 111;
-    top: -35px;
-    color: #f5dfb6;
-    font-size: 20px;
-    text-shadow: 0 0 10px rgba(255, 120, 153, .8);
-    pointer-events: none;
-    animation: chestConfettiFall var(--fall-duration, 2s) ease-in var(--fall-delay, 0s) forwards;
-}
-
-@keyframes chestConfettiFall {
-    0% {
-        opacity: 0;
-        transform: translateY(-20px) rotate(0deg) scale(.5);
-    }
-    12% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translateY(110vh) rotate(540deg) scale(1.2);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .chest-firework,
-    .chest-firework::before,
-    .chest-firework::after,
-    .chest-confetti {
-        animation-duration: .01ms !important;
+        transform: translateY(-75px) scale(1.15) rotate(12deg);
     }
 }
