@@ -1,4 +1,3 @@
-
 // ========================================
 // FIRST-SCREEN TREASURE CHEST INTRO
 // ========================================
@@ -7,22 +6,59 @@ const openingScreen = document.getElementById("openingScreen");
 const openTreasureChestButton = document.getElementById("openTreasureChest");
 let treasureChestOpened = false;
 
+function launchChestFireworks() {
+    if (!openingScreen) return;
+
+    const colours = ["#f5dfb6", "#e5c58e", "#ff7899", "#ffffff", "#d98aa5"];
+
+    for (let burst = 0; burst < 7; burst++) {
+        window.setTimeout(() => {
+            const firework = document.createElement("span");
+            firework.className = "chest-firework";
+            firework.style.left = `${12 + Math.random() * 76}%`;
+            firework.style.top = `${15 + Math.random() * 55}%`;
+            firework.style.setProperty("--firework-colour", colours[burst % colours.length]);
+            openingScreen.appendChild(firework);
+
+            window.setTimeout(() => firework.remove(), 1300);
+        }, burst * 150);
+    }
+
+    for (let i = 0; i < 28; i++) {
+        const sparkle = document.createElement("span");
+        sparkle.className = "chest-confetti";
+        sparkle.textContent = ["♡", "✦", "♥", "✧"][i % 4];
+        sparkle.style.left = `${Math.random() * 100}%`;
+        sparkle.style.setProperty("--fall-duration", `${1.5 + Math.random() * 1.5}s`);
+        sparkle.style.setProperty("--fall-delay", `${Math.random() * 0.5}s`);
+        openingScreen.appendChild(sparkle);
+
+        window.setTimeout(() => sparkle.remove(), 3500);
+    }
+}
+
 if (openingScreen && openTreasureChestButton) {
     openTreasureChestButton.addEventListener("click", () => {
         if (treasureChestOpened) return;
+
         treasureChestOpened = true;
         openingScreen.classList.add("is-opening");
         openingScreen.setAttribute("aria-hidden", "true");
 
         const openingHint = document.getElementById("openingHint");
-        if (openingHint) openingHint.textContent = "A little world made just for you... ♡";
+        if (openingHint) {
+            openingHint.textContent = "A little world made just for you... ♡";
+        }
+
+        launchChestFireworks();
 
         window.setTimeout(() => {
             openingScreen.classList.add("is-hidden");
             window.setTimeout(() => openingScreen.remove(), 800);
-        }, 1250);
+        }, 1800);
     });
 }
+
 
 // ========================================
 // CHAPTER NAVIGATION
@@ -49,10 +85,16 @@ function showChapter(index) {
     });
 
     currentChapter = index;
-    prevButton.disabled = currentChapter === 0;
-    nextButton.disabled = currentChapter === chapters.length - 1;
-    prevButton.textContent = "Previous";
-    nextButton.textContent = "Next";
+
+    if (prevButton) {
+        prevButton.disabled = currentChapter === 0;
+        prevButton.textContent = "Previous";
+    }
+
+    if (nextButton) {
+        nextButton.disabled = currentChapter === chapters.length - 1;
+        nextButton.textContent = "Next";
+    }
 
     // Pause the personal video if he leaves its page.
     if (ourVideo && index !== chapters.findIndex(chapter => chapter.id === "our-video")) {
@@ -63,13 +105,19 @@ function showChapter(index) {
     if (chapters[index].id === "letter") {
         startTypewriter(".letter-text", "replayLetter");
     }
+
     if (chapters[index].id === "birthday-letter") {
         startTypewriter(".second-letter-text", "replayBirthdayLetter");
     }
 }
 
-prevButton.addEventListener("click", () => showChapter(currentChapter - 1));
-nextButton.addEventListener("click", () => showChapter(currentChapter + 1));
+if (prevButton) {
+    prevButton.addEventListener("click", () => showChapter(currentChapter - 1));
+}
+
+if (nextButton) {
+    nextButton.addEventListener("click", () => showChapter(currentChapter + 1));
+}
 
 dots.forEach((dot) => {
     dot.addEventListener("click", () => showChapter(Number(dot.dataset.chapter)));
@@ -100,13 +148,15 @@ let giftOpened = false;
 if (openGiftBoxButton && giftBox) {
     openGiftBoxButton.addEventListener("click", () => {
         if (giftOpened) return;
+
         giftOpened = true;
         giftBox.classList.add("gift-open");
         openGiftBoxButton.textContent = "A little magic for you... ♡";
         openGiftBoxButton.disabled = true;
 
         window.setTimeout(() => {
-            showChapter(chapters.findIndex(chapter => chapter.id === "birthday-greeting"));
+            const greetingIndex = chapters.findIndex(chapter => chapter.id === "birthday-greeting");
+            showChapter(greetingIndex);
         }, 1450);
     });
 }
@@ -138,11 +188,11 @@ function startTypewriter(containerSelector, replayButtonId) {
     const container = document.querySelector(containerSelector);
     if (!container) return;
 
-    // Stop an earlier run of this same letter.
     const oldRun = typewriterRuns.get(containerSelector);
     if (oldRun) window.clearTimeout(oldRun);
 
     const paragraphs = Array.from(container.querySelectorAll("p"));
+
     const fullTexts = paragraphs.map((paragraph) => {
         if (!paragraph.dataset.fullText) {
             paragraph.dataset.fullText = paragraph.innerText.trim();
@@ -182,6 +232,7 @@ function startTypewriter(containerSelector, replayButtonId) {
         } else {
             timerId = window.setTimeout(typeNextCharacter, 13);
         }
+
         typewriterRuns.set(containerSelector, timerId);
     }
 
@@ -189,15 +240,20 @@ function startTypewriter(containerSelector, replayButtonId) {
 }
 
 const replayLetter = document.getElementById("replayLetter");
+
 if (replayLetter) {
-    replayLetter.addEventListener("click", () => startTypewriter(".letter-text", "replayLetter"));
+    replayLetter.addEventListener("click", () => {
+        startTypewriter(".letter-text", "replayLetter");
+    });
 }
 
 const replayBirthdayLetter = document.getElementById("replayBirthdayLetter");
-if (replayBirthdayLetter) {
-    replayBirthdayLetter.addEventListener("click", () => startTypewriter(".second-letter-text", "replayBirthdayLetter"));
-}
 
+if (replayBirthdayLetter) {
+    replayBirthdayLetter.addEventListener("click", () => {
+        startTypewriter(".second-letter-text", "replayBirthdayLetter");
+    });
+}
 
 
 // ========================================
@@ -235,18 +291,14 @@ if (backgroundMusic) {
 }
 
 if (ourVideo && backgroundMusic) {
-
-    // Pause background music when the video starts.
     ourVideo.addEventListener("play", () => {
         backgroundMusic.pause();
     });
 
-    // Resume background music if the video is paused.
     ourVideo.addEventListener("pause", () => {
         backgroundMusic.play().catch(() => {});
     });
 
-    // Resume background music when the video finishes.
     ourVideo.addEventListener("ended", () => {
         backgroundMusic.play().catch(() => {});
     });
@@ -269,6 +321,7 @@ function createFloatingHeart() {
 
     const size = Math.random() * 18 + 12;
     const duration = Math.random() * 5 + 7;
+
     heart.style.left = `${Math.random() * 100}%`;
     heart.style.fontSize = `${size}px`;
     heart.style.animationDuration = `${duration}s`;
@@ -278,6 +331,7 @@ function createFloatingHeart() {
 }
 
 window.setInterval(createFloatingHeart, 650);
+
 for (let i = 0; i < 5; i++) {
     window.setTimeout(createFloatingHeart, i * 500);
 }
@@ -294,10 +348,14 @@ const countdownSeconds = document.getElementById("countdownSeconds");
 const countdownMessage = document.getElementById("countdownMessage");
 const birthdayCountdown = document.getElementById("birthdayCountdown");
 
-// Midnight at the start of 16 January 2027, in the visitor's local time.
 const birthdayDate = new Date(2027, 0, 16, 0, 0, 0);
 
 function updateCountdown() {
+    if (!countdownDays || !countdownHours || !countdownMinutes ||
+        !countdownSeconds || !countdownMessage || !birthdayCountdown) {
+        return;
+    }
+
     const now = new Date();
     const difference = birthdayDate.getTime() - now.getTime();
 
@@ -328,7 +386,6 @@ window.setInterval(updateCountdown, 1000);
 
 // ========================================
 // VIRTUAL CELEBRATION — COUNTDOWN & CANDLE
-// The celebration animations keep looping until Continue is clicked.
 // ========================================
 
 const blowCandleButton = document.getElementById("blowCandleButton");
@@ -338,9 +395,12 @@ const celebrationMessage = document.getElementById("celebrationMessage");
 const celebrationContinue = document.getElementById("celebrationContinue");
 let candleBlown = false;
 
-if (blowCandleButton) {
+if (blowCandleButton && candleCountdown && candleFlame &&
+    celebrationMessage && celebrationContinue) {
+
     blowCandleButton.addEventListener("click", () => {
         if (candleBlown) return;
+
         candleBlown = true;
         blowCandleButton.disabled = true;
         blowCandleButton.textContent = "Make your wish, Baby ♡";
@@ -350,13 +410,17 @@ if (blowCandleButton) {
 
         const countTimer = window.setInterval(() => {
             count--;
+
             if (count > 0) {
                 candleCountdown.textContent = String(count);
             } else {
                 window.clearInterval(countTimer);
                 candleCountdown.textContent = "Wish made! ♡";
                 candleFlame.classList.add("flame-out");
-                celebrationMessage.textContent = "HAPPY BIRTHDAY, MY LOVE! Sending you a thousand kisses and the biggest hug. ♡";
+
+                celebrationMessage.textContent =
+                    "HAPPY BIRTHDAY, MY LOVE! Sending you a thousand kisses and the biggest hug. ♡";
+
                 celebrationContinue.hidden = false;
                 celebrationContinue.classList.add("continue-reveal");
                 blowCandleButton.textContent = "Your wish is on its way ✨";
@@ -373,12 +437,15 @@ if (blowCandleButton) {
 const finalKissButton = document.getElementById("finalKissButton");
 const finalKissMessage = document.getElementById("finalKissMessage");
 
-if (finalKissButton) {
+if (finalKissButton && finalKissMessage) {
     finalKissButton.addEventListener("click", () => {
-        finalKissMessage.textContent = "MUAHHH! 💋💋💋 Consider yourself kissed a million times.";
+        finalKissMessage.textContent =
+            "MUAHHH! 💋💋💋 Consider yourself kissed a million times.";
+
         finalKissMessage.classList.remove("kiss-message-pop");
         void finalKissMessage.offsetWidth;
         finalKissMessage.classList.add("kiss-message-pop");
+
         finalKissButton.textContent = "One more? 💋";
     });
 }
